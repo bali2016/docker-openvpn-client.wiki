@@ -86,7 +86,7 @@ And two clients configureation files are like this:
     
     user nobody
     group nogroup
-
+    
     ### Route Configurations Below   <<<< add route locally that two private networks should go through tunl
     route 10.0.0.0 255.255.255.0
     route 20.0.0.0 255.255.255.0
