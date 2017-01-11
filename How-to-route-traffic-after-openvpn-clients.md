@@ -192,8 +192,8 @@ After create client configuration files, once there is any client connects to th
 ##On the server, check the vpn status
 
          vagrant@server:~$ docker ps
-CONTAINER ID        IMAGE                 COMMAND             CREATED             STATUS              PORTS                    NAMES
-27fe761b35e3        ovpn-server-tcpdump   "ovpn_run"          4 hours ago         Up 2 hours          0.0.0.0:1194->1194/udp   awesome_khorana
+         CONTAINER ID        IMAGE                 COMMAND             CREATED             STATUS              PORTS                           NAMES
+         27fe761b35e3        ovpn-server-tcpdump   "ovpn_run"          4 hours ago         Up 2 hours          0.0.0.0:1194->1194/udp   awesome_khorana
          vagrant@server:docker exec -it 27fe761b35e3 bash               
          bash-4.3# ovpn_status                                                                                                                                                                       
          client1,20.0.0.1:60135,61797,62032,Wed Jan 11 06:14:06 2017
