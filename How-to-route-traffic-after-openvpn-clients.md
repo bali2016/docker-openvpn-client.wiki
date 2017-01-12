@@ -100,7 +100,7 @@ And two clients configureation files are like this:
 
 ###3. Start openvpne server
 
-   docker run -v $OVPN_DATA:/etc/openvpn -d -p 1194:1194/udp --cap-add=NET_ADMIN kylemanna/openvpn
+    docker run -v $OVPN_DATA:/etc/openvpn -d -p 1194:1194/udp --cap-add=NET_ADMIN kylemanna/openvpn
 
 ###4. Create client configuration in ccd
 
@@ -108,13 +108,13 @@ Because openvpn server only has one tun interface for all vpn clients, so we nee
 
 * create client1 
 
-    $ sudo vim /var/lib/docker/volumes/ovpn-data/_data/ccd/client1 
-    iroute 10.0.0.0 255.255.255.0  # add iroute to tell vpn server 10.0.0.0/24 network is after client1
+        $ sudo vim /var/lib/docker/volumes/ovpn-data/_data/ccd/client1 
+        iroute 10.0.0.0 255.255.255.0  # add iroute to tell vpn server 10.0.0.0/24 network is after client1
 
 * create client2
 
-    $ sudo vim /var/lib/docker/volumes/ovpn-data/_data/ccd/client2
-    iroute 20.0.0.0 255.255.255.0  # add iroute to tell vpn server 20.0.0.0/24 network is after client2
+        $ sudo vim /var/lib/docker/volumes/ovpn-data/_data/ccd/client2
+        iroute 20.0.0.0 255.255.255.0  # add iroute to tell vpn server 20.0.0.0/24 network is after client2
 
 After create client configuration files, once there is any client connects to the vpn server, server will match the common name of the client with the files name under ccd/. If files is matched, then the configurations will be set. 
 
