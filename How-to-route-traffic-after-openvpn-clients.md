@@ -150,7 +150,7 @@ After create client configuration files, once there is any client connects to th
       $ docker run -v $OVPN_DATA:/etc/openvpn --cap-add=NET_ADMIN -d bali2014/openvpn-client ovpn_client_run --config /etc/openvpn/client1.ovpn 
 
 ###5. Set iptables
-      iptables -t nat -A POSTROUTING -s 192.168.255.0/24 -o tun0 -j MASQUERADE
+      iptables -t nat -A POSTROUTING -s 192.168.255.0/24 -i tun0 -j MASQUERADE
 
 ## On client2 host
 
@@ -185,7 +185,7 @@ After create client configuration files, once there is any client connects to th
       $ docker run -v $OVPN_DATA:/etc/openvpn --cap-add=NET_ADMIN -d bali2014/openvpn-client ovpn_client_run --config /etc/openvpn/client2.ovpn 
 
 ###5. Set iptables
-      iptables -t nat -A POSTROUTING -s 192.168.255.0/24 -o tun0 -j MASQUERADE
+      iptables -t nat -A POSTROUTING -s 192.168.255.0/24 -i tun0 -j MASQUERADE
 
 # Test
 
